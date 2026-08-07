@@ -1,0 +1,81 @@
+# Experiment 2 -- Product Listing Page Using React Components
+
+**Create a product listing page using multiple stateless React
+components. The page should include a header, product cards displaying
+name, price, and category, and a "Buy Now" button that responds to user
+interactions using props.**
+------------------------------------------------------------------------
+# Folder Structure
+
+``` text
+src/
+├── App.jsx
+├── ProductCard.jsx
+├── main.jsx
+├── App.css
+└── index.css
+```
+
+----------------------------------------------------------------------
+
+# Steps to Create and Execute
+
+## Step 1: Create React Project
+
+``` bash
+npm create vite@latest product-list -- --template react
+cd product-list
+npm install
+npm run dev
+
+---------------------------------------------------------------------------
+## Step 2: Create ProductCard.jsx
+Inside `src/`, create a new file named `ProductCard.jsx`.
+
+``` jsx
+function ProductCard({ name, price, category }) {
+  return (
+    <div>
+      <h2>{name}</h2>
+      <p>Price: ₹{price}</p>
+      <p>Category: {category}</p>
+      <button onClick={() => alert(`${name} Purchased`)}>
+        Buy Now
+      </button>
+    </div>
+  );
+}
+
+export default ProductCard;
+```
+--------------------------------------------------------
+## Step 3: Replace App.jsx
+
+``` jsx
+import ProductCard from "./ProductCard";
+
+function App() {
+  const products = [
+    { id: 1, name: "Laptop", price: 50000, category: "Electronics" },
+    { id: 2, name: "Mobile", price: 20000, category: "Electronics" }
+  ];
+
+  return (
+    <div>
+      <h1>Product Listing</h1>
+
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          name={product.name}
+          price={product.price}
+          category={product.category}
+        />
+      ))}
+    </div>
+  );
+}
+
+export default App;
+```
+
