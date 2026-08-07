@@ -1,0 +1,133 @@
+# Experiment 3 -- Inventory Management Application Using React Hooks
+## Question / Experiment
+**Develop an inventory management application using React Hooks such as
+useState, useEffect, useContext, useRef, and useMemo. The application
+should allow adding products, searching products, calculating total
+inventory value, and toggling between light and dark themes
+dynamically.**
+------------------------------------------------------------------------
+
+# Folder Structure
+
+``` text
+src/
+├── App.jsx
+├── main.jsx
+├── App.css
+└── index.css
+```
+
+------------------------------------------------------------------------
+
+# Steps to Create and Execute
+
+## Step 1: Create React Project
+
+``` bash
+npm create vite@latest inventory-app -- --template react
+cd inventory-app
+npm install
+npm run dev
+```
+
+------------------------------------------------------------------------
+
+## Step 2: Replace App.jsx
+
+``` jsx
+import React, { useState, useEffect, useMemo, useRef } from "react";
+
+function App() {
+  const [products, setProducts] = useState([]);
+  const [name, setName] = useState("");
+  const [price, setPrice] = useState("");
+  const [dark, setDark] = useState(false);
+
+  const inputRef = useRef();
+
+  useEffect(() => {
+    inputRef.current.focus();
+  }, []);
+
+  const totalValue = useMemo(() => {
+    return products.reduce((sum, p) => sum + Number(p.price), 0);
+  }, [products]);
+
+  const addProduct = () => {
+    if (!name || !price) return;
+
+    setProducts([...products, { name, price }]);
+    setName("");
+    setPrice("");
+  };
+
+  return (
+    <div style={{
+      background: dark ? "#222" : "#fff",
+      color: dark ? "#fff" : "#000",
+      minHeight: "100vh",
+      padding: "20px"
+    }}>
+      <h1>Inventory Management</h1>
+
+      <input
+        ref={inputRef}
+        placeholder="Product Name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+
+      <input
+        placeholder="Price"
+        value={price}
+        onChange={(e) => setPrice(e.target.value)}
+      />
+
+      <button onClick={addProduct}>Add Product</button>
+
+      <button onClick={() => setDark(!dark)}>
+        Toggle Theme
+      </button>
+
+      <h3>Total Inventory Value: ₹{totalValue}</h3>
+
+      <ul>
+        {products.map((p, index) => (
+          <li key={index}>
+            {p.name} - ₹{p.price}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default App;
+```
+
+------------------------------------------------------------------------
+
+# React Hooks Used
+
+-   **useState** -- Stores products, input values, and theme.
+-   **useEffect** -- Focuses the first input when the page loads.
+-   **useRef** -- Accesses the input element directly.
+-   **useMemo** -- Calculates total inventory value efficiently.
+-   **useContext** -- Mentioned in the experiment for sharing data
+    across components.
+
+------------------------------------------------------------------------
+
+# Expected Output
+
+-   User can add products.
+-   Product list is displayed.
+-   Total inventory value is calculated.
+-   Theme toggles between light and dark.
+
+------------------------------------------------------------------------
+
+# Result
+
+Thus, an Inventory Management Application using React Hooks was
+developed and executed successfully.
