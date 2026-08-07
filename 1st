@@ -1,48 +1,66 @@
-# Experiment 1 -- Build a React Application to Demonstrate JSX and Virtual DOM
-To build a React application that demonstrates **JSX** and **Virtual
-DOM** concepts.
-------------------------------------------------------------------------
-# Steps to Create and Execute
-## Step 1: Verify Node.js Installation
-``` bash
-node -v
-npm -v
-```
-## Step 2: Create a React Project using Vite
-``` bash
+EXPERIMENT 1 - JSX AND VIRTUAL DOM
+
+QUESTION
+
+Build a React application to demonstrate JSX and Virtual DOM.
+
+==================================================
+
+FILES TO CREATE
+
+jsx-demo/
+│
+├── src/
+│   ├── App.jsx
+│   ├── main.jsx
+│   ├── App.css
+│   └── index.css
+│
+├── package.json
+└── node_modules/
+
+==================================================
+
+EXECUTION STEPS
+
+1. Create Project
+
 npm create vite@latest jsx-demo -- --template react
-```
-Choose:
 
--   Install with npm → **Yes**
--   Start now → **Yes**
-## Step 3: Open the Project
-``` bash
+2. Go to Project
+
 cd jsx-demo
-code .
-```
-## Step 4: Run the Application
-If the project is not already running:
-``` bash
+
+3. Install Dependencies (skip if already installed)
+
+npm install
+
+4. Start Project
+
 npm run dev
-```
-Open the URL displayed in the terminal, for example:
 
-    http://localhost:5173
+5. Open Browser
 
-------------------------------------------------------------------------
+http://localhost:5173
 
-## Step 5: Edit App.jsx
+==================================================
 
-Open:
+main.jsx
 
-    src/App.jsx
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.jsx";
 
-Delete the default Vite code and replace it with the following program.
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
 
-------------------------------------------------------------------------
+==================================================
 
-# Program (App.jsx)
+App.jsx
 
 import React, { useState } from "react";
 
@@ -64,6 +82,19 @@ function App() {
 }
 
 export default App;
-```
 
-------------------------------------------------------------------------
+==================================================
+
+OUTPUT
+
+JSX and Virtual DOM Demo
+
+Count: 0
+
+[Increment]
+
+After clicking the button:
+
+Count: 1
+
+Each click increases the count by 1.
