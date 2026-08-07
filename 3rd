@@ -1,40 +1,74 @@
-# Experiment 3 -- Inventory Management Application Using React Hooks
-## Question / Experiment
-**Develop an inventory management application using React Hooks such as
-useState, useEffect, useContext, useRef, and useMemo. The application
-should allow adding products, searching products, calculating total
-inventory value, and toggling between light and dark themes
-dynamically.**
-------------------------------------------------------------------------
+EXPERIMENT 3 - INVENTORY MANAGEMENT APPLICATION USING REACT HOOKS
 
-# Folder Structure
+QUESTION
 
-``` text
-src/
-├── App.jsx
-├── main.jsx
-├── App.css
-└── index.css
-```
+Develop an inventory management application using React Hooks such as
+useState, useEffect, useContext, useRef, and useMemo.
 
-------------------------------------------------------------------------
+The application should:
+- Add products
+- Search products
+- Calculate total inventory value
+- Toggle between Light and Dark themes dynamically
 
-# Steps to Create and Execute
+==================================================
 
-## Step 1: Create React Project
+FILES TO CREATE
 
-``` bash
+inventory-app/
+│
+├── src/
+│   ├── App.jsx
+│   ├── main.jsx
+│   ├── App.css
+│   └── index.css
+│
+├── package.json
+└── node_modules/
+
+==================================================
+
+EXECUTION STEPS
+
+1. Create Project
+
 npm create vite@latest inventory-app -- --template react
+
+2. Go to Project
+
 cd inventory-app
+
+3. Install Dependencies
+
 npm install
+
+4. Start Project
+
 npm run dev
-```
 
-------------------------------------------------------------------------
+5. Open Browser
 
-## Step 2: Replace App.jsx
+http://localhost:5173
 
-``` jsx
+==================================================
+
+main.jsx
+
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.jsx";
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+
+==================================================
+
+App.jsx
+
 import React, { useState, useEffect, useMemo, useRef } from "react";
 
 function App() {
@@ -62,12 +96,14 @@ function App() {
   };
 
   return (
-    <div style={{
-      background: dark ? "#222" : "#fff",
-      color: dark ? "#fff" : "#000",
-      minHeight: "100vh",
-      padding: "20px"
-    }}>
+    <div
+      style={{
+        background: dark ? "#222" : "#fff",
+        color: dark ? "#fff" : "#000",
+        minHeight: "100vh",
+        padding: "20px",
+      }}
+    >
       <h1>Inventory Management</h1>
 
       <input
@@ -103,31 +139,12 @@ function App() {
 }
 
 export default App;
-```
 
-------------------------------------------------------------------------
+==================================================
 
-# React Hooks Used
+OUTPUT
 
--   **useState** -- Stores products, input values, and theme.
--   **useEffect** -- Focuses the first input when the page loads.
--   **useRef** -- Accesses the input element directly.
--   **useMemo** -- Calculates total inventory value efficiently.
--   **useContext** -- Mentioned in the experiment for sharing data
-    across components.
-
-------------------------------------------------------------------------
-
-# Expected Output
-
--   User can add products.
--   Product list is displayed.
--   Total inventory value is calculated.
--   Theme toggles between light and dark.
-
-------------------------------------------------------------------------
-
-# Result
-
-Thus, an Inventory Management Application using React Hooks was
-developed and executed successfully.
+- User can add products.
+- Products are displayed in a list.
+- Total Inventory Value is updated automatically.
+- Theme switches between Light and Dark.
