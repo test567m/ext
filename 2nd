@@ -32,7 +32,7 @@ npm run dev
 ## Step 2: Create ProductCard.jsx
 Inside `src/`, create a new file named `ProductCard.jsx`.
 
-``` jsx
+import React from "react";
 function ProductCard({ name, price, category }) {
   return (
     <div>
@@ -47,11 +47,11 @@ function ProductCard({ name, price, category }) {
 }
 
 export default ProductCard;
-```
+
 --------------------------------------------------------
 ## Step 3: Replace App.jsx
 
-``` jsx
+
 import ProductCard from "./ProductCard";
 
 function App() {
